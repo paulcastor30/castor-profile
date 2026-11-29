@@ -19,7 +19,7 @@ export default function AcademicSite({ navigation, label, children }: Props) {
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="academic-header">
       <nav aria-label={label}>
-        {navigation}
+        <div className="masthead-links">{navigation}</div>
         <button type="button" className="theme-toggle" aria-label="Toggle theme" title="Toggle theme" aria-pressed={dark} onClick={toggleTheme}>
           <span aria-hidden="true" />
         </button>
