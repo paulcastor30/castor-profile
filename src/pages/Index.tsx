@@ -1,5 +1,5 @@
 import ProfileLayout from "./ProfileLayout";
-import { profile } from "@/lib/profile";
+import { Link } from "react-router-dom";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Education from "@/components/Education";
@@ -14,7 +14,7 @@ export default function Index() {
           <h1>About me</h1>
           <p>I’m an Assistant Professor III in the <a href="https://msuiit-comapps.vercel.app">Department of Computer Applications</a> at Mindanao State University – Iligan Institute of Technology. I work on embedded systems and the artificial intelligence of things (AIoT).</p>
           <p>My research brings sensors, small computers, and machine learning into the field. Recent projects include monitoring outdoor air quality on campus, detecting disease in crops, and recognizing sign-language letters with a wearable device.</p>
-          <p>I co-head the <a href={`${profile.siteUrl}/lab`}>Edge Intelligence and AIoT Research Laboratory</a> with Apple Rose B. Alce. I teach electronics and embedded systems, and advise students as they design and test their own devices.</p>
+          <p>I co-head the <Link to="/lab">Edge Intelligence and AIoT Research Laboratory</Link> with Apple Rose B. Alce. I teach electronics and embedded systems, and advise students as they design and test their own devices.</p>
         </section>
         <section className="academic-news">
           <h2>News</h2>

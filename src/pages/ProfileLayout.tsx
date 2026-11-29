@@ -3,24 +3,11 @@ import { BookOpen, Github, Landmark, Mail, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Portrait from "@/components/Portrait";
 import { profile } from "@/lib/profile";
-import "./academic.css";
+import AcademicSite from "@/components/AcademicSite";
 
 export default function ProfileLayout({ children }: { children: ReactNode }) {
   const [linksOpen, setLinksOpen] = useState(false);
-  const [dark, setDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try { return window.localStorage.getItem("profile-theme") === "dark"; }
-    catch { return false; }
-  });
-  function toggleTheme() {
-    const next = !dark;
-    setDark(next);
-    try { window.localStorage.setItem("profile-theme", next ? "dark" : "light"); }
-    catch { /* The current page still works when browser storage is unavailable. */ }
-  }
-  return <div className={dark ? "academic-profile dark" : "academic-profile"} id="home">
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <Navbar dark={dark} toggleTheme={toggleTheme} />
+  return <AcademicSite label="Main navigation" navigation={<Navbar />}>
     <div className="academic-layout">
       <aside className="academic-author" aria-label="Author profile">
         <Portrait name={profile.name} className="academic-portrait" />
@@ -42,5 +29,5 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
       </main>
     </div>
     <footer className="academic-footer">© {new Date().getFullYear()} {profile.name}</footer>
-  </div>;
+  </AcademicSite>;
 }

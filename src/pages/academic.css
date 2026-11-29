@@ -128,15 +128,9 @@
 .academic-profile.dark :focus-visible { outline-color: var(--link); }
 
 /* The laboratory directories and thesis records share the profile's article layout. */
-.lab-sections {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.25rem;
-  margin-bottom: 1.3em;
-  border-bottom: 1px solid var(--rule);
-}
-.lab-sections a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9em; }
-.academic-layout .lab-sections a[aria-current="page"] { font-weight: 700; color: var(--ink); }
+.academic-layout.lab-content { display: block; max-width: 60rem; }
+.lab-content main { max-width: none; }
+.lab-footer a { color: var(--link); text-decoration: underline; }
 .academic-layout :is(.lab-intro, .lab-page) { padding-block: 0 1.5rem; }
 .academic-layout .lab-lede { font: inherit; color: var(--ink); margin: 0 0 1.3em; }
 .academic-layout :is(.lab-explanation, .lab-address, .thesis-record > p) { font-size: 1em; line-height: 1.5; color: var(--ink); }
