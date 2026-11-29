@@ -1,3 +1,4 @@
+import { sectionTitles } from "@/data/profileSections";
 import { laboratory, thesisGroups } from "@/data/laboratory";
 import { profile } from "./profile";
 
@@ -10,6 +11,9 @@ export function labPageMetadata(path: string) {
     "/lab/contact": ["Contact" + suffix, "Contact Paul Rodolf P. Castor or Apple Rose B. Alce at the Edge Intelligence and AIoT Research Laboratory."],
     "/": [profile.seoTitle, profile.seoDescription],
   };
+  for (const [slug, label] of Object.entries(sectionTitles)) {
+    pages[`/${slug}`] = [`${label} | ${profile.name}`, `${label} for ${profile.name}, Assistant Professor III at MSU-IIT.`];
+  }
   const group = thesisGroups.find(item => path === `/lab/research/${item.slug}`);
   const [title, description] = group ? [group.shortTitle + suffix, `${group.summary} ${group.program}CA research by ${group.researchers.join(", ")}.`] : pages[path] || ["Page not found | Paul Castor", "Return to Paul Castor’s portfolio or browse the laboratory’s research."];
   const hasProjectPreview = group && ["goat-geofencing", "sign-language-headset", "rice-tungro"].includes(group.slug);

@@ -1,18 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { profile } from "@/lib/profile";
+import { sectionTitles, type ProfileSection } from "@/data/profileSections";
 
-export default function Navbar() {
-  return (
-    <header className="site-header">
-      <nav className="portfolio-container navigation" aria-label="Main navigation">
-        <a className="wordmark" href="#home" aria-label="Paul Castor — back to the beginning">Paul Castor<span aria-hidden="true">.</span></a>
-        <div className="navigation-links">
-          <a href="#about">About</a>
-          <a href="#projects">My work</a>
-          <a href="#publications">Publications</a>
-          <Link to="/lab">Laboratory</Link>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
-  );
+const sections: ProfileSection[] = [
+  "research", "publications", "professional-activities", "talks", "teachings",
+  "software", "guides", "personnel-training", "cv",
+];
+
+export default function Navbar({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void }) {
+  return <header className="academic-header">
+    <nav aria-label="Main navigation">
+      <Link className="academic-name" to="/">{profile.name}</Link>
+      {sections.map(slug => <NavLink key={slug} to={`/${slug}`}>{sectionTitles[slug]}</NavLink>)}
+      <a href={`${profile.siteUrl}/lab`}>Laboratory</a>
+      <button type="button" className="theme-toggle" aria-label="Toggle theme" title="Toggle theme" aria-pressed={dark} onClick={toggleTheme}>
+        <span aria-hidden="true" />
+      </button>
+    </nav>
+  </header>;
 }

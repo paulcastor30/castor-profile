@@ -1,3 +1,5 @@
+import ProfileSectionPage from "./pages/ProfileSectionPage";
+import { sectionTitles, type ProfileSection } from "./data/profileSections";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import WebAnalytics from "./components/WebAnalytics";
 import SearchData from "./components/SearchData";
@@ -14,6 +16,7 @@ import RouteFocus from "./components/RouteFocus";
 export function AppRoutes() {
   return <><RouteFocus /><SearchData /><Routes>
     <Route path="/" element={<Index />} />
+    {(Object.keys(sectionTitles) as ProfileSection[]).map(slug => <Route key={slug} path={slug} element={<ProfileSectionPage section={slug} />} />)}
     <Route path="/lab" element={<LabLayout />}>
       <Route index element={<LabHome />} />
       <Route path="research" element={<LabResearch />} />

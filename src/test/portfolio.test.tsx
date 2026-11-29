@@ -18,7 +18,9 @@ it("offers a working app and selected publications on the text-first homepage", 
   const publications = screen.getByRole("region", { name: "Research publications" });
   expect(within(publications).getByRole("link", { name: "Design and Development of a University Outdoor Air Quality Monitoring System" })).toBeVisible();
   expect(within(publications).getByRole("link", { name: /AI-based disease detection for cacao/ })).toBeVisible();
-  expect(screen.getByRole("link", { name: "Publications" })).toHaveAttribute("href", "#publications");
+  for (const link of screen.getAllByRole("link", { name: "Publications" })) {
+    expect(link).toHaveAttribute("href", "/publications");
+  }
 });
 
 it("combines topic, program, and cohort filters and recovers from no results", () => {

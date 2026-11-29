@@ -1,6 +1,3 @@
-import SectionWrapper from "./SectionWrapper";
-import SectionHeading from "./SectionHeading";
-
 const degrees = [
   {
     degree: "Master of Science in Computer Applications",
@@ -30,25 +27,11 @@ const degrees = [
   },
 ];
 
-export default function Education() {
-  return (
-    <SectionWrapper id="education">
-      <SectionHeading title="Education" />
-      <div className="space-y-8 max-w-2xl">
-        {degrees.map((d, i) => (
-          <div key={i} className="relative pl-6 border-l-2 border-teal/30">
-            <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-teal" />
-            <p className="text-xs font-mono text-text-secondary mb-1">{d.date}</p>
-            <h3 className="text-lg font-semibold text-foreground">{d.degree}</h3>
-            <p className="text-sm text-text-secondary mt-1">{d.school}</p>
-            <ul className="mt-2 space-y-1">
-              {d.details.map((det, j) => (
-                <li key={j} className="text-sm text-text-secondary">{det}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </SectionWrapper>
-  );
+export default function Education({ showHeading = true }: { showHeading?: boolean }) {
+  return <section id="education">
+    {showHeading && <h2>Education</h2>}
+    <ul className="degree-list">
+      {degrees.map(item => <li key={item.degree}><strong>{item.degree}</strong>, {item.school} ({item.date})<br />{item.details.join(" · ")}</li>)}
+    </ul>
+  </section>;
 }
