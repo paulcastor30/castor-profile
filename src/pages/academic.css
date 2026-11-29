@@ -103,7 +103,6 @@
 
 .profile-entry { margin-bottom: 3rem; }
 
-.profile-entry p { margin-block: 0 1.3em; }
 .profile-entry address { font-style: normal; }
 .profile-entry > article, .profile-entry > section { margin-block: 1.5rem; }
 .profile-entry section.py-12 { padding-block: 0; background: transparent; }
@@ -232,19 +231,34 @@
 .academic-layout .section-heading { margin-bottom: .75em; }
 .academic-layout .profile-entry > section .container { margin-inline: 0; }
 .academic-layout .profile-entry .selected-publications { padding-top: 0; border-top: 0; }
-.academic-layout .publication-page > h1 {
-  padding-bottom: .25em;
-  border-bottom: 1px dotted var(--control-border);
-}
-.publication-citations { font-size: .9em; line-height: 1.65; }
-.academic-layout .publication-citations h2 {
-  font-size: 1em;
-  margin: 1.3em 0;
-  padding: 0;
-  border: 0;
-}
 .publication-citations ol { list-style: decimal; padding-inline-start: 2em; }
-.publication-citations li { padding-inline-start: .55em; margin-bottom: .35em; overflow-wrap: anywhere; }
+.publication-citations li { padding-inline-start: .55em; margin-bottom: .5em; overflow-wrap: anywhere; }
+.academic-reading { text-align: start; }
+.academic-layout .academic-reading :is(p, li, address, dt, dd, label, input, select, summary, .primary-action, .text-action, .text-link) {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.academic-layout .academic-reading :is(p, address) { margin-block: 0 1.3em; }
+.academic-layout .academic-reading :is(h3, h4) { font-size: 1em; line-height: 1.2; }
+.academic-reading .academic-review-lists ul {
+  padding-inline-start: 1.4em;
+}
+.academic-reading .academic-review-lists li {
+  margin-block: 0 .5em;
+}
+.teaching-content:has(> h3) { max-width: 42rem; }
+.teaching-content > h3 { margin-bottom: .75rem; }
+.academic-layout #background .teaching-content > h3 + p {
+  font-size: .875rem;
+  line-height: 1.625;
+  color: hsl(var(--text-secondary));
+  margin-bottom: 1rem;
+}
+.academic-header nav[aria-label="Laboratory navigation"] .masthead-links {
+  justify-content: flex-start;
+  gap: clamp(.7rem, 2.6vw, 2.25rem);
+}
 @media (max-width: 924px) {
   .academic-author ul a { display: inline-flex; align-items: center; min-height: 44px; }
 }

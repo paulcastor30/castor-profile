@@ -28,7 +28,7 @@ function SectionContent({ section }: { section: ProfileSection }) {
         <SectionContent section="research-interests" />
         <p><Link to="/lab/research">Browse laboratory projects and thesis teams</Link></p>
       </>;
-    case "teachings": return <Teaching />;
+    case "teachings": return <Teaching headingLevel="h2" />;
     case "guides":
       return <>
         <article><h2>Undergraduate and master’s thesis process</h2>
@@ -108,7 +108,7 @@ function SectionContent({ section }: { section: ProfileSection }) {
 
 export default function ProfileSectionPage({ section }: { section: ProfileSection }) {
   return <ProfileLayout>
-    <article className={section === "publications" ? "profile-entry publication-page" : "profile-entry"}>
+    <article className="profile-entry academic-reading">
       <h1>{sectionTitles[section]}</h1>
       <SectionContent section={section} />
     </article>

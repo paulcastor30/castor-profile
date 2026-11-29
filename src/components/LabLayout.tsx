@@ -12,7 +12,7 @@ export default function LabLayout() {
   return <AcademicSite label="Laboratory navigation" navigation={navigation}>
     <a className="skip-link" href="/lab/contact">Go directly to lab contact</a>
     <div className="academic-layout lab-content">
-      <main id="main-content" tabIndex={-1}><Outlet /></main>
+      <main id="main-content" className="academic-reading" tabIndex={-1}><Outlet /></main>
     </div>
     <footer className="academic-footer lab-footer">
       <p>{laboratory.name}</p>
