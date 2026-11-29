@@ -1,3 +1,4 @@
+import { publicationDate } from "@/lib/publicationDate";
 import { conferencePapers, publications, type ResearchPaper } from "@/data/research";
 
 function CitationList({ title, papers }: { title: string; papers: ResearchPaper[] }) {
@@ -12,7 +13,7 @@ function CitationList({ title, papers }: { title: string; papers: ResearchPaper[
           {paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}
           {"”, "}{venue.startsWith("In ") && "in "}<cite>{venueName}</cite>
           {details.join("").replace(/\.$/, "")}
-          {paper.status === "Published" && `, ${paper.year}`}.
+          {paper.status === "Published" && `, ${publicationDate(paper)}`}.
           {paper.status === "Accepted" && " Accepted."}
         </li>;
       })}

@@ -47,9 +47,27 @@
 .academic-layout main > section, .academic-layout #background section { margin-bottom: 2rem; }
 .academic-layout #about p { margin-bottom: 1.3em; }
 .academic-layout main a { color: var(--link); text-decoration: underline; }
-.academic-news li { margin-bottom: .9em; }
+.news-entries { display: grid; gap: 1em; }
+.news-entry-heading {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: baseline;
+  gap: .25em;
+}
+.academic-layout .news-entry-heading h3 { line-height: inherit; }
+.academic-profile .news-entry-heading time {
+  color: var(--detail);
+  font-size: .8em;
+  text-transform: uppercase;
+}
+.news-paper-links {
+  display: grid;
+  gap: .45em;
+  list-style: disc;
+  padding-inline-start: 1.25em;
+  margin-block: .35em .65em;
+}
 .degree-list li { margin-bottom: .5em; }
-.academic-news time { display: inline-block; min-width: 7.5em; color: var(--detail); font-size: .8em; letter-spacing: .03em; text-transform: uppercase; }
 .degree-list { list-style: disc; padding-left: 1.4em; }
 .academic-layout .portfolio-section, .academic-layout #background section { background: var(--surface); border: 0; padding: 0; }
 .academic-layout :is(.portfolio-container,.container) { width: 100%; max-width: none; padding: 0; }
@@ -80,7 +98,7 @@
   .academic-header a { flex-shrink: 0; }
   .academic-layout { padding-top: 1.4rem; }
   .academic-layout main section { scroll-margin-top: 7rem; }
-  .academic-news time { display: block; }
+  .news-entry-heading { grid-template-columns: 1fr; gap: 0; }
 }
 
 .profile-entry { margin-bottom: 3rem; }

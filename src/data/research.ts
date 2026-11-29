@@ -5,12 +5,43 @@ export type ResearchPaper = {
   authors: string;
   venue: string;
   year: number;
+  publishedOn?: string;
   url?: string;
   status: "Published" | "Accepted" | "Conference paper";
   role: string;
 };
 
 export const publications: ResearchPaper[] = [
+  {
+    "title": "Embedded IoT-Based Real-Time Room-Level Energy Monitoring, Load Control and Automated Billing System",
+    "authors": "Alce, A. R. B., Shanmugam, M., Torregoza, P. B. D., Zapatos, D. K. G., Tuba, J. K. A., Castor, P. R. P., & Zaman, H. B.",
+    "venue": "In 2026 IEEE International Conference on Computing (ICOCO) (pp. 1–6). IEEE.",
+    "year": 2026,
+    "publishedOn": "2026-11-20",
+    "status": "Published",
+    "role": "Co-author",
+    "url": "https://doi.org/10.1109/icoco71370.2026.11792648"
+  },
+  {
+    "title": "Computational Approaches, Evidence Maturity, and Research Gaps in Bell-Pepper Disease and Pest Monitoring: A Systematic Literature Review",
+    "authors": "Listanco, T. E., Cañete, P. D., Tanque, S. R. S., Alce, A. Rose. B., & Castor, P. R. P.",
+    "venue": "Procedia Computer Science, 294, 408–415.",
+    "year": 2026,
+    "publishedOn": "2026-11-20",
+    "status": "Published",
+    "role": "Co-author",
+    "url": "https://doi.org/10.1016/j.procs.2026.10.495"
+  },
+  {
+    "title": "Design and Development of a MobileNetV3-Based Rice Tungro Disease Detection Model for Raspberry Pi-5 Edge Deployment",
+    "authors": "Larita, C. G., Castor, P. R. P., Alce, A. R. B., & Villaruz, H.",
+    "venue": "Procedia Computer Science, 294, 382–389.",
+    "year": 2026,
+    "publishedOn": "2026-11-20",
+    "status": "Published",
+    "role": "Co-author",
+    "url": "https://doi.org/10.1016/j.procs.2026.10.492"
+  },
   {
     "title": "AI-based disease detection for cacao black pod rot (p. palmivora): a scoping review",
     "authors": "Balayon, N. C. P., Castor, P. R. P., & Galido, A. P.",
@@ -75,30 +106,6 @@ export const conferencePapers: ResearchPaper[] = [
     "year": 2026,
     "status": "Conference paper",
     "role": "First author"
-  },
-  {
-    "title": "Computational Approaches, Evidence Maturity, and Research Gaps in Bell-Pepper Disease and Pest Monitoring: A Systematic Literature Review",
-    "authors": "Listanco, T., Cañete, P., Tanque, S. R., Alce, A. R. B., & Castor, P. R. P.",
-    "venue": "17th International Conference on Emerging Ubiquitous Systems and Pervasive Networks (EUSPN 2026), Almaty, Kazakhstan, October 28–30, 2026.",
-    "year": 2026,
-    "status": "Conference paper",
-    "role": "Co-author"
-  },
-  {
-    "title": "Design and Development of a MobileNetV3-Based Rice Tungro Disease Detection Model for Raspberry Pi 5 Edge",
-    "authors": "Larita, C. G., Castor, P. R. P., Alce, A. R., & Villaruz–Quimque, H. M.",
-    "venue": "17th International Conference on Emerging Ubiquitous Systems and Pervasive Networks (EUSPN 2026), Almaty, Kazakhstan, October 28–30, 2026.",
-    "year": 2026,
-    "status": "Conference paper",
-    "role": "Co-author"
-  },
-  {
-    "title": "Embedded IoT-Based Real-Time Room-Level Energy Monitoring, Load Control and Automated Billing System",
-    "authors": "Alce, A. R. B., Shanmugam, M., Torregoza, P. B. D., Zapatos, D. K. G., Tuba, J. K. A., Castor, P. R. P., & Zaman, H. B.",
-    "venue": "2026 IEEE International Conference on Computing (ICOCO), Langkawi, Kedah, Malaysia, October 12–14, 2026.",
-    "year": 2026,
-    "status": "Conference paper",
-    "role": "Co-author"
   },
   {
     "title": "A Systematic Review on AI-Based Detection of Rubber Tree Leaf Diseases",

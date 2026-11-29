@@ -5,6 +5,7 @@ export type ResearchOutput = {
   authors: string;
   venue: string;
   year: number;
+  publishedOn?: string;
   status: "Published" | "Accepted" | "Presented" | "Conference paper";
   url?: string;
 };
@@ -576,8 +577,8 @@ const groupRecords: ThesisGroup[] = [
 // Explicit project associations; citation content and status come from one shared record.
 const outputAssignments: Record<string, string[]> = {
   "avian-diversity": [
-    "BirdNET in avian diversity monitoring: capabilities and challenges",
-    "AvianTech: An Edge-AI IoT Architecture for Real-Time Multimodal Visual-Acoustic Avian Biodiversity Monitoring"
+    "AvianTech: An Edge-AI IoT Architecture for Real-Time Multimodal Visual-Acoustic Avian Biodiversity Monitoring",
+    "BirdNET in avian diversity monitoring: capabilities and challenges"
   ],
   "pedestrian-warning": [
     "From problem analysis to design thinking: Developing the SWiPS system for urban pedestrian safety",
@@ -599,7 +600,7 @@ const outputAssignments: Record<string, string[]> = {
     "Development and Evaluation of a Wearable Headband-Based ASL Letter Recognition Prototype: A Pilot Feasibility, Usability, and Acceptance Study"
   ],
   "rice-tungro": [
-    "Design and Development of a MobileNetV3-Based Rice Tungro Disease Detection Model for Raspberry Pi 5 Edge",
+    "Design and Development of a MobileNetV3-Based Rice Tungro Disease Detection Model for Raspberry Pi-5 Edge Deployment",
     "Bridging the Tungro Gap: A Systematic Literature Review of Edge-Optimized Deep Learning for Rice Disease Detection"
   ],
   "smart-goat-profiling": [
@@ -635,19 +636,18 @@ const labPublications: ResearchOutput[] = [
     year: 2025,
     status: "Published",
     url: "https://aisel.aisnet.org/pacis2025/iot_smartcity/iot_smartcity/7/"
-  }
-];
-// Owner-supplied conference record; acceptance, presentation and publication are not confirmed.
-const labConferencePapers: ResearchOutput[] = [
+  },
   {
     title: "AvianTech: An Edge-AI IoT Architecture for Real-Time Multimodal Visual-Acoustic Avian Biodiversity Monitoring",
-    authors: "Usman, A., Galido, A., Amboang, J. M., & Alce, A. R.",
-    venue: "17th International Conference on Emerging Ubiquitous Systems and Pervasive Networks (EUSPN 2026), Almaty, Kazakhstan, October 28–30, 2026.",
+    authors: "Usman, A. M., Amboang, J. M. M., Galido, A. P., & Alce, A. R. B.",
+    venue: "Procedia Computer Science, 294, 336–343.",
     year: 2026,
-    status: "Conference paper"
+    publishedOn: "2026-11-20",
+    status: "Published",
+    url: "https://doi.org/10.1016/j.procs.2026.10.486"
   }
 ];
-const paperRecords = [...publications, ...conferencePapers, ...labPublications, ...labConferencePapers];
+const paperRecords = [...publications, ...conferencePapers, ...labPublications];
 function findOutput(title: string): ResearchOutput {
   const paper = paperRecords.find(item => item.title === title);
   if (!paper) throw new Error(`Missing research citation: ${title}`);

@@ -1,16 +1,21 @@
+import { publicationDate } from "@/lib/publicationDate";
 import { profile } from "@/lib/profile";
 import { publications, conferencePapers, ResearchPaper } from "@/data/research";
 
 function Paper({ paper }: { paper: ResearchPaper }) {
   return <article>
     <h4>{paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}</h4>
-    <p className="paper-status">{paper.status} · {paper.year} · {paper.role}</p>
+    <p className="paper-status">{paper.status} · {publicationDate(paper)} · {paper.role}</p>
     <p>{paper.authors}</p><p>{paper.venue}</p>
   </article>;
 }
 
-// A first-author engineering paper and a recent collaborative review.
-const selectedPapers = [publications[3], publications[0]];
+// Show dated releases alongside the featured engineering paper and review.
+const selectedPapers = publications.filter(paper =>
+  paper.publishedOn ||
+  paper.url === "https://doi.org/10.1016/j.procs.2024.03.175" ||
+  paper.url === "https://doi.org/10.1016/j.procs.2026.07.102"
+);
 const otherPapers = publications.filter(paper => !selectedPapers.includes(paper));
 
 export default function Publications() {
