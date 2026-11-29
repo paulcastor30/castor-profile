@@ -4,6 +4,7 @@ import Teaching from "@/components/Teaching";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import Publications from "@/components/Publications";
+import PublicationCitations from "@/components/PublicationCitations";
 import AcademicService from "@/components/AcademicService";
 import { laboratory, thesisGroups } from "@/data/laboratory";
 import { projects } from "@/data/projects";
@@ -61,7 +62,7 @@ function SectionContent({ section }: { section: ProfileSection }) {
     case "education": return <Education showHeading={false} />;
     case "work-experience": return <Experience />;
     case "professional-activities": return <AcademicService />;
-    case "publications": return <Publications />;
+    case "publications": return <PublicationCitations />;
     case "research-interests":
       return <ul className="degree-list">
         <li>Embedded systems, edge computing, and real-time sensing</li>
@@ -107,7 +108,7 @@ function SectionContent({ section }: { section: ProfileSection }) {
 
 export default function ProfileSectionPage({ section }: { section: ProfileSection }) {
   return <ProfileLayout>
-    <article className="profile-entry">
+    <article className={section === "publications" ? "profile-entry publication-page" : "profile-entry"}>
       <h1>{sectionTitles[section]}</h1>
       <SectionContent section={section} />
     </article>

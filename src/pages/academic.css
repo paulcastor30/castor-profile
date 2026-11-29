@@ -214,6 +214,19 @@
 .academic-layout .section-heading { margin-bottom: .75em; }
 .academic-layout .profile-entry > section .container { margin-inline: 0; }
 .academic-layout .profile-entry .selected-publications { padding-top: 0; border-top: 0; }
+.academic-layout .publication-page > h1 {
+  padding-bottom: .25em;
+  border-bottom: 1px dotted var(--control-border);
+}
+.publication-citations { font-size: .9em; line-height: 1.65; }
+.academic-layout .publication-citations h2 {
+  font-size: 1em;
+  margin: 1.3em 0;
+  padding: 0;
+  border: 0;
+}
+.publication-citations ol { list-style: decimal; padding-inline-start: 2em; }
+.publication-citations li { padding-inline-start: .55em; margin-bottom: .35em; overflow-wrap: anywhere; }
 @media (max-width: 924px) {
   .academic-author ul a { display: inline-flex; align-items: center; min-height: 44px; }
 }
