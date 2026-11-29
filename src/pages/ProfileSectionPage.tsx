@@ -7,6 +7,7 @@ import Publications from "@/components/Publications";
 import PublicationCitations from "@/components/PublicationCitations";
 import AcademicService from "@/components/AcademicService";
 import { laboratory, thesisGroups } from "@/data/laboratory";
+import { compareMemberships } from "@/data/people";
 import { projects } from "@/data/projects";
 import { courses, studentProjectGroups } from "@/data/studentProjects";
 import { sectionTitles, type ProfileSection } from "@/data/profileSections";
@@ -125,19 +126,35 @@ function SectionContent({ section }: { section: ProfileSection }) {
         <h2>{project.title}</h2><p>{project.desc}</p><p>{project.role} · {project.stack.join(", ")}</p>
         <p><a href={project.website}>{project.websiteLabel}</a> · <a href={project.repository}>Source code</a></p>
       </article>)}</>;
-    case "personnel-training":
+    case "personnel-training": {
+      const supervisedGroups = thesisGroups.filter(group =>
+        [group.adviser, group.coAdviser, ...(group.additionalCoAdvisers ?? [])].includes(profile.name)
+      );
       return <>
         <p>I supervise undergraduate and master’s thesis research in the Department of Computer Applications at MSU-IIT.</p>
-        {(["MS", "BS"] as const).map(program => <section key={program}>
-          <h2>{program === "MS" ? "Master’s" : "Undergraduate"} thesis supervision</h2>
-          <ul className="degree-list">{thesisGroups.filter(group => group.program === program &&
-            [group.adviser, group.coAdviser, ...(group.additionalCoAdvisers ?? [])].includes(profile.name)).map(group => <li key={group.slug}>
-              <Link to={`/lab/research/${group.slug}`}>{group.shortTitle}</Link><br />
-              {group.researchers.join(", ")}<br />
-              {group.adviser === profile.name ? "Adviser" : "Co-adviser"} · {group.graduationYear ? `Class of ${group.graduationYear}` : "Current group"}
-            </li>)}</ul>
-        </section>)}
+        {(["MS", "BS"] as const).map(program => {
+          const programGroups = supervisedGroups.filter(group => group.program === program)
+            .sort((first, second) => compareMemberships(first, second) || first.shortTitle.localeCompare(second.shortTitle));
+          const cohorts = [...new Set(programGroups.map(group => group.graduationYear))];
+
+          return <section key={program}>
+            <h2>{program === "MS" ? "Master’s" : "Undergraduate"} thesis supervision</h2>
+            {cohorts.map(year => <section key={year ?? "current"} className="mb-6">
+              <h3 className="mb-3">{year === null ? "Current groups" : `Graduates · Class of ${year}`}</h3>
+              <ul className="degree-list">
+                {programGroups.filter(group => group.graduationYear === year).map(group => (
+                  <li key={group.slug}>
+                    <Link to={`/lab/research/${group.slug}`}>{group.shortTitle}</Link><br />
+                    {group.researchers.join(", ")}<br />
+                    {group.adviser === profile.name ? "Adviser" : "Co-adviser"}
+                  </li>
+                ))}
+              </ul>
+            </section>)}
+          </section>;
+        })}
       </>;
+    }
   }
 }
 
