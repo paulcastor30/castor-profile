@@ -8,6 +8,7 @@ import PublicationCitations from "@/components/PublicationCitations";
 import AcademicService from "@/components/AcademicService";
 import { laboratory, thesisGroups } from "@/data/laboratory";
 import { projects } from "@/data/projects";
+import { courses, studentProjectGroups } from "@/data/studentProjects";
 import { sectionTitles, type ProfileSection } from "@/data/profileSections";
 import { profile } from "@/lib/profile";
 
@@ -23,9 +24,16 @@ function SectionContent({ section }: { section: ProfileSection }) {
       </address>;
     case "research":
       return <>
+        <h2>Research Interests</h2>
+        <ul className="degree-list">
+          <li>Edge Computing</li>
+          <li>Artificial Intelligence</li>
+          <li>Internet of Things</li>
+          <li>Mechatronics</li>
+          <li>Networked Sensing Systems</li>
+        </ul>
+        <h2>Research Description</h2>
         <SectionContent section="research-description" />
-        <h2>Research interests</h2>
-        <SectionContent section="research-interests" />
         <p><Link to="/lab/research">Browse laboratory projects and thesis teams</Link></p>
       </>;
     case "teachings": return <Teaching headingLevel="h2" />;
@@ -39,6 +47,24 @@ function SectionContent({ section }: { section: ProfileSection }) {
           <p>This project write-up covers using an MQ-135 sensor and a CH32V208 board with RT-Thread for indoor air quality monitoring.</p>
           <a href="https://www.hackster.io/paulrodolfcastor/mq-135-co2-air-quality-using-rt-thread-os-and-ch32v208-r0-3af28e">Read the hardware and firmware guide</a>
         </article>
+        <section id="student-project-contributions" aria-labelledby="student-projects-title">
+          <h2 id="student-projects-title">Student Project Contributions</h2>
+          <p>BS in Computer Applications students at MSU-IIT produced these projects. I worked with them as a faculty collaborator and contributor. The projects are grouped by reporting year.</p>
+          {studentProjectGroups.map(({ reportingYear, projects: studentProjects }) => (
+            <section key={reportingYear} aria-labelledby={`student-projects-${reportingYear}`}>
+              <h3 id={`student-projects-${reportingYear}`}>{reportingYear}</h3>
+              <ul className="degree-list mt-3 mb-6">
+                {studentProjects.map(project => (
+                  <li key={project.url}>
+                    <a href={project.url}>{project.title}</a>
+                    {project.students && <span className="block">{project.students.join(" and ")}</span>}
+                    {project.course && <span className="block">{courses[project.course]}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </section>
       </>;
     case "cv":
       return <>
@@ -72,9 +98,11 @@ function SectionContent({ section }: { section: ProfileSection }) {
       </ul>;
     case "research-description":
       return <>
-        <p>I study how small computers can collect measurements and act on them where they are taken. In my campus air quality project, sensor nodes transmit outdoor readings over LoRa to a dashboard. This brings measurements from different locations into one view. <a href="https://doi.org/10.1016/j.procs.2024.03.175">Read the monitoring system paper</a>.</p>
-        <p>In agriculture, I advise students who use embedded cameras and machine learning to identify signs of disease. Our <Link to="/lab/research/calamansi-disease">calamansi project</Link> explores detecting citrus greening on a small device.</p>
-        <p>In assistive technology, our <Link to="/lab/research/sign-language-headset">wearable headset project</Link> recognizes American Sign Language letters. The pilot study examines feasibility, ease of use, and acceptance.</p>
+        <p>My research lies at the intersection of <strong>edge computing, artificial intelligence, and networked embedded systems</strong>, with an emphasis on resource-efficient edge intelligence. My long-term research goal is to enable intelligent computing systems to sense, process, learn, communicate, and respond to their physical environments despite limitations in computational resources, memory, energy, and network connectivity.</p>
+        <p>My earlier research focused on the design, development, and evaluation of embedded and networked sensing systems. In particular, I developed a <a href="https://doi.org/10.1016/j.procs.2024.03.175">low-cost outdoor air quality monitoring system</a> integrating multi-sensor data acquisition, low-power embedded platforms, and long-range wireless communication. Building upon this work, my research collaborations have explored wireless communication performance, distributed environmental sensing, and IoT-enabled monitoring systems for real-world environments.</p>
+        <p>My current research extends these systems toward the <strong>Artificial Intelligence of Things (AIoT)</strong> by bringing artificial intelligence closer to the sources of data. Together with my research collaborators and students, I investigate the integration of machine learning, computer vision, and embedded computing for intelligent sensing and decision-making. Our research encompasses <Link to="/lab/research/rice-tungro">agricultural disease</Link> and <Link to="/lab/research/bell-pepper-aphid-damage">pest detection</Link>, environmental monitoring, industrial condition monitoring, and <Link to="/lab/research/sign-language-headset">assistive technologies</Link>. These applications serve as experimental platforms for investigating the practical challenges of intelligent computing under resource constraints.</p>
+        <p>My ongoing and future research aims to investigate resource-aware inference, adaptive machine learning, efficient hardware-software integration, and distributed intelligence across embedded devices and edge computing platforms. I am particularly interested in understanding the trade-offs among computational performance, energy consumption, communication reliability, and learning effectiveness in resource-constrained environments.</p>
+        <p>Ultimately, I seek to contribute to the development of <strong>efficient, adaptive, and reliable intelligent computing systems</strong> through algorithm design, system implementation, and experimental evaluation, bridging advances in computing research with the needs of real-world applications.</p>
       </>;
     case "talks":
       return <article><h2>DIY an Indoor Air Quality Monitoring System with RT-Thread</h2>
