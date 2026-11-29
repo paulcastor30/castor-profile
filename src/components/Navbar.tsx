@@ -9,7 +9,7 @@ const sections: ProfileSection[] = [
 
 export default function Navbar() {
   return <>
-      <Link className="academic-name" to="/">{profile.name}</Link>
+      <NavLink className="academic-name" to="/" end>{profile.name}</NavLink>
       {sections.map(slug => <NavLink key={slug} to={`/${slug}`}>{sectionTitles[slug]}</NavLink>)}
       <Link to="/lab">Laboratory</Link>
   </>;
