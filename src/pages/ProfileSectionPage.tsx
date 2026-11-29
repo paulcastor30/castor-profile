@@ -39,14 +39,21 @@ function SectionContent({ section }: { section: ProfileSection }) {
     case "teachings": return <Teaching headingLevel="h2" />;
     case "guides":
       return <>
-        <article><h2>Undergraduate and master’s thesis process</h2>
-          <p>The Department of Computer Applications maintains a thesis process guide for BSCA and MSCA students. Consult the department website for program guidance.</p>
-          <a href="https://msuiit-comapps.vercel.app">Visit the Department of Computer Applications</a>
-        </article>
-        <article><h2>Indoor air quality monitoring with RT-Thread</h2>
-          <p>This project write-up covers using an MQ-135 sensor and a CH32V208 board with RT-Thread for indoor air quality monitoring.</p>
-          <a href="https://www.hackster.io/paulrodolfcastor/mq-135-co2-air-quality-using-rt-thread-os-and-ch32v208-r0-3af28e">Read the hardware and firmware guide</a>
-        </article>
+        <section id="guides-and-resources" aria-labelledby="guides-and-resources-title">
+          <h2 id="guides-and-resources-title">Guides and Resources</h2>
+          <div className="grid gap-6">
+            <article>
+              <h3 className="mb-2">Undergraduate and master’s thesis process</h3>
+              <p>The Department of Computer Applications maintains this guide for BSCA and MSCA students.</p>
+              <a href="https://msuiit-comapps.vercel.app">Visit the Department of Computer Applications</a>
+            </article>
+            <article>
+              <h3 className="mb-2">Indoor air quality monitoring with RT-Thread</h3>
+              <p>In my project write-up, I explain how I used an MQ-135 sensor and a CH32V208 board with RT-Thread for indoor air quality monitoring.</p>
+              <a href="https://www.hackster.io/paulrodolfcastor/mq-135-co2-air-quality-using-rt-thread-os-and-ch32v208-r0-3af28e">Read the hardware and firmware guide</a>
+            </article>
+          </div>
+        </section>
         <section id="student-project-contributions" aria-labelledby="student-projects-title">
           <h2 id="student-projects-title">Student Project Contributions</h2>
           <p>BS in Computer Applications students at MSU-IIT produced these projects. I worked with them as a faculty collaborator and contributor. The projects are grouped by reporting year.</p>
